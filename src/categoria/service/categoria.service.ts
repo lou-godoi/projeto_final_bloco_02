@@ -58,4 +58,13 @@ export class CategoriaService {
 
     return await this.categoriaRepository.delete(id);
   }
+
+  //7. Buscar por Ativo (Feature)
+  async findByAtivo(): Promise<Categoria[]> {
+    return await this.categoriaRepository.find({
+        where: {
+            ativo: true
+        }
+    });
+}
 }

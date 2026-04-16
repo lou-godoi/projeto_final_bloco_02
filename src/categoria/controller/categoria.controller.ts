@@ -41,4 +41,12 @@ export class CategoriaController {
   delete(@Param('id', ParseIntPipe) id: number) {
     return this.categoriaService.delete(id);
   }
+
+// feature: Buscar por status ativo
+  @Get('/status/ativo')
+  @HttpCode(HttpStatus.OK)
+  findAllAtivo(): Promise<Categoria[]> {
+    return this.categoriaService.findByAtivo();
+}
+
 }
